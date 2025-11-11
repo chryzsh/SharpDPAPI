@@ -106,11 +106,11 @@ namespace SharpDPAPI.Commands
                         {
                             byte[] decBytes = new byte[finalIndex + 1];
                             Array.Copy(decBytesRaw, 0, decBytes, 0, finalIndex);
-                            data = Encoding.Unicode.GetString(decBytes);
+                            data = Encoding.Unicode.GetString(decBytes).Replace("\0", string.Empty);
                         }
                         else
                         {
-                            data = Encoding.ASCII.GetString(decBytesRaw);
+                            data = Encoding.ASCII.GetString(decBytesRaw).Replace("\0", string.Empty);
                         }
                         Console.WriteLine("    dec(blob)        : {0}", data);
                     }

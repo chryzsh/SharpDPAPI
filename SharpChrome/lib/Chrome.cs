@@ -459,7 +459,7 @@ namespace SharpChrome
                     decBytes = SharpDPAPI.Dpapi.DescribeDPAPIBlob(passwordBytes, MasterKeys, "chrome", unprotect);
                 }
 
-                string password = Encoding.ASCII.GetString(decBytes);
+                string password = Encoding.ASCII.GetString(decBytes).Replace("\0", string.Empty);
 
                 DateTime dateCreated = SharpDPAPI.Helpers.ConvertToDateTime(row.column[5].Value.ToString());
 
@@ -596,7 +596,7 @@ namespace SharpChrome
                         decBytes = SharpDPAPI.Dpapi.DescribeDPAPIBlob(valueBytes, MasterKeys, "chrome", unprotect);
                     }
 
-                    string value = Encoding.ASCII.GetString(decBytes);
+                    string value = Encoding.ASCII.GetString(decBytes).Replace("\0", string.Empty);
 
                     DateTime dateCreated = SharpDPAPI.Helpers.ConvertToDateTime(row.column[0].Value.ToString());
                     DateTime expires = SharpDPAPI.Helpers.ConvertToDateTime(row.column[4].Value.ToString());
@@ -875,7 +875,7 @@ namespace SharpChrome
                     {
                         if (!quiet)
                         {
-                            Console.WriteLine("[*] AES state key      : {0}\r\n", Encoding.ASCII.GetString(stateKey));
+                            Console.WriteLine("[*] AES state key      : {0}\r\n", Encoding.ASCII.GetString(stateKey).Replace("\0", string.Empty));
                         }
                         return null;
                     }

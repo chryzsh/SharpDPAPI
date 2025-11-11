@@ -210,7 +210,7 @@ namespace SharpDPAPI
                                     var bkrp = new Bkrp();
                                     bkrp.Initialize(DCIPAdress.ToString(), System.Environment.UserDomainName);
                                     var keyBytes = bkrp.BackuprKey(SharpDPAPI.Dpapi.GetDomainKey(masterKeyBytes));
-                                    var guid = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72)}}}";
+                                    var guid = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72).Replace("\0", string.Empty)}}}";
                                     var sha1 = new SHA1Managed();
                                     var masterKeySha1 = sha1.ComputeHash(keyBytes);
                                     var masterKeySha1Hex = BitConverter.ToString(masterKeySha1).Replace("-", "");
@@ -961,11 +961,11 @@ namespace SharpDPAPI
                         {
                             var decBytes = new byte[finalIndex + 1];
                             Array.Copy(decBytesRaw, 0, decBytes, 0, finalIndex);
-                            password = Encoding.Unicode.GetString(decBytes);
+                            password = Encoding.Unicode.GetString(decBytes).Replace("\0", string.Empty);
                         }
                         else
                         {
-                            password = Encoding.ASCII.GetString(decBytesRaw);
+                            password = Encoding.ASCII.GetString(decBytesRaw).Replace("\0", string.Empty);
                         }
 
                         Console.WriteLine("    Password         : {0}", password);
@@ -1108,11 +1108,11 @@ namespace SharpDPAPI
                     {
                         var decBytes = new byte[finalIndex + 1];
                         Array.Copy(decBytesRaw, 0, decBytes, 0, finalIndex);
-                        password = Encoding.Unicode.GetString(decBytes);
+                        password = Encoding.Unicode.GetString(decBytes).Replace("\0", string.Empty);
                     }
                     else
                     {
-                        password = Encoding.ASCII.GetString(decBytesRaw);
+                        password = Encoding.ASCII.GetString(decBytesRaw).Replace("\0", string.Empty);
                     }
                 }
                 Console.WriteLine("            Password   : {0}", password);

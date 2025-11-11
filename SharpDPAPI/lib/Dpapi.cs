@@ -929,7 +929,7 @@ namespace SharpDPAPI
 
             var descLength = BitConverter.ToInt32(blobBytes, offset);
             offset += 4;
-            var description = Encoding.Unicode.GetString(blobBytes, offset, descLength);
+            var description = Encoding.Unicode.GetString(blobBytes, offset, descLength).Replace("\0", string.Empty);
             offset += descLength;
 
             var algCrypt = BitConverter.ToInt32(blobBytes, offset);
@@ -1113,7 +1113,7 @@ namespace SharpDPAPI
 
             var nameLen = BitConverter.ToInt32(policyBytes, offset);
             offset += 4;
-            var name = Encoding.Unicode.GetString(policyBytes, offset, nameLen);
+            var name = Encoding.Unicode.GetString(policyBytes, offset, nameLen).Replace("\0", string.Empty);
             offset += nameLen;
             Console.WriteLine("  Name               : {0}", name);
 
@@ -1209,7 +1209,7 @@ namespace SharpDPAPI
             var friendlyNameLen = BitConverter.ToInt32(vaultBytes, offset);
             offset += 4;
 
-            var friendlyName = Encoding.Unicode.GetString(vaultBytes, offset, friendlyNameLen);
+            var friendlyName = Encoding.Unicode.GetString(vaultBytes, offset, friendlyNameLen).Replace("\0", string.Empty);
             offset += friendlyNameLen;
             Console.WriteLine("    FriendlyName     : {0}", friendlyName);
 
@@ -1412,7 +1412,7 @@ namespace SharpDPAPI
                 var size = BitConverter.ToInt32(vaultItemBytes, offset);
                 offset += 4;
 
-                var entryString = Encoding.Unicode.GetString(vaultItemBytes, offset, size);
+                var entryString = Encoding.Unicode.GetString(vaultItemBytes, offset, size).Replace("\0", string.Empty);
                 var entryData = new byte[size];
                 Array.Copy(vaultItemBytes, offset, entryData, 0, size);
 
@@ -1504,30 +1504,30 @@ namespace SharpDPAPI
 
             var targetNameLen = BitConverter.ToInt32(decBlobBytes, offset);
             offset += 4;
-            var targetName = Encoding.Unicode.GetString(decBlobBytes, offset, targetNameLen);
+            var targetName = Encoding.Unicode.GetString(decBlobBytes, offset, targetNameLen).Replace("\0", string.Empty);
             offset += targetNameLen;
             Console.WriteLine("    TargetName       : {0}", targetName.Trim());
 
             var targetAliasLen = BitConverter.ToInt32(decBlobBytes, offset);
             offset += 4;
-            var targetAlias = Encoding.Unicode.GetString(decBlobBytes, offset, targetAliasLen);
+            var targetAlias = Encoding.Unicode.GetString(decBlobBytes, offset, targetAliasLen).Replace("\0", string.Empty);
             offset += targetAliasLen;
             Console.WriteLine("    TargetAlias      : {0}", targetAlias.Trim());
 
             var commentLen = BitConverter.ToInt32(decBlobBytes, offset);
             offset += 4;
-            var comment = Encoding.Unicode.GetString(decBlobBytes, offset, commentLen);
+            var comment = Encoding.Unicode.GetString(decBlobBytes, offset, commentLen).Replace("\0", string.Empty);
             offset += commentLen;
             Console.WriteLine("    Comment          : {0}", comment.Trim());
 
             var unkDataLen = BitConverter.ToInt32(decBlobBytes, offset);
             offset += 4;
-            var unkData = Encoding.Unicode.GetString(decBlobBytes, offset, unkDataLen);
+            var unkData = Encoding.Unicode.GetString(decBlobBytes, offset, unkDataLen).Replace("\0", string.Empty);
             offset += unkDataLen;
 
             var userNameLen = BitConverter.ToInt32(decBlobBytes, offset);
             offset += 4;
-            var userName = Encoding.Unicode.GetString(decBlobBytes, offset, userNameLen);
+            var userName = Encoding.Unicode.GetString(decBlobBytes, offset, userNameLen).Replace("\0", string.Empty);
             offset += userNameLen;
             Console.WriteLine("    UserName         : {0}", userName.Trim());
 
@@ -1539,7 +1539,7 @@ namespace SharpDPAPI
 
             if (Helpers.IsUnicode(credBlobBytes))
             {
-                var credBlob = Encoding.Unicode.GetString(credBlobBytes);
+                var credBlob = Encoding.Unicode.GetString(credBlobBytes).Replace("\0", string.Empty);
                 Console.WriteLine("    Credential       : {0}", credBlob.Trim());
             }
             else
@@ -1859,7 +1859,7 @@ namespace SharpDPAPI
         {
             // takes masterkey bytes and backup key bytes, returns a dictionary of guid:sha1 masterkey mappings
 
-            var guidMasterKey = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72)}}}";
+            var guidMasterKey = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72).Replace("\0", string.Empty)}}}";
 
             var offset = 4;
 
@@ -1907,7 +1907,7 @@ namespace SharpDPAPI
         public static KeyValuePair<string, string> DecryptMasterKeyWithSha(byte[] masterKeyBytes, byte[] shaBytes)
         {
             // takes masterkey bytes and SYSTEM_DPAPI masterkey sha bytes, returns a dictionary of guid:sha1 masterkey mappings
-            var guidMasterKey = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72)}}}";
+            var guidMasterKey = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72).Replace("\0", string.Empty)}}}";
 
             var mkBytes = GetMasterKey(masterKeyBytes);
 
@@ -2088,7 +2088,7 @@ namespace SharpDPAPI
                 return default;
 
             var mkBytes = GetMasterKey(masterKeyBytes);
-            var guidMasterKey = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72)}}}";
+            var guidMasterKey = $"{{{Encoding.Unicode.GetString(masterKeyBytes, 12, 72).Replace("\0", string.Empty)}}}";
 
             var offset = 4;
             var salt = new byte[16];
